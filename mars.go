@@ -26,3 +26,9 @@ type Rover struct {
 func NewRover(x, y int, dir Direction, p Plateau) *Rover {
 	return &Rover{X: x, Y: y, Dir: dir, PlateauArea: p}
 }
+
+func (r *Rover) Move() {
+    if r.Dir == North {
+        r.Y++
+	}
+}
