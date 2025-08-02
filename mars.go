@@ -13,6 +13,7 @@ type Direction rune
 const (
 	North Direction = 'N'
 	East  Direction = 'E'
+	South Direction = 'S'
 )
 
 type Rover struct {
