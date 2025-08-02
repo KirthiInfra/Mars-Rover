@@ -8,3 +8,11 @@ func TestPlateauCreation(t *testing.T) {
 		t.Errorf("plateau should be 5x5, got %dx%d", p.MaxX, p.MaxY)
 	}
 }
+
+func TestRoverInitialization(t *testing.T) {
+    plateau := NewPlateau(5,5)
+    rover := NewRover(1, 2, North, plateau)
+    if rover.X != 1 || rover.Y != 2 || rover.Dir != North {
+        t.Errorf("Expected 1,2,N; got %d,%d,%c", rover.X, rover.Y, rover.Dir)
+    }
+}
