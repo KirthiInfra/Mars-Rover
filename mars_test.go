@@ -76,3 +76,24 @@ func TestRoverMoveForwardWest(t *testing.T) {
         t.Errorf("Moving W: expected (0, 2) got (%d,%d)", rover.X, rover.Y)
     }
 }
+
+func TestRoverMoveTowardsAllDirections(t *testing.T) {
+    plateau := NewPlateau(5,5)
+    cases := []struct{
+        x, y int
+        d Direction
+        expectedX, expectedY int
+    }{
+        {1, 2, North, 1, 3},
+		{1, 2, South, 1, 1},
+        {1, 2, East, 2, 2},
+        {1, 2, West, 0, 2},
+    }
+    for _, c := range cases {
+        r := NewRover(c.x, c.y, c.d, plateau)
+        r.Move()
+        if r.X != c.expectedX || r.Y != c.expectedY {
+            t.Errorf("Direction %c: want %d,%d got %d,%d", c.d, c.expectedX, c.expectedY, r.X, r.Y)
+        }
+    }
+}

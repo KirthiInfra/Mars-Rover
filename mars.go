@@ -28,16 +28,14 @@ func NewRover(x, y int, dir Direction, p Plateau) *Rover {
 }
 
 func (r *Rover) Move() {
-    if r.Dir == North {
-        r.Y++
-	}
-	if r.Dir == East {
-		r.X++
-	}
-	if r.Dir == South {
+	switch r.Dir {
+	case North :
+		r.Y++
+	case South :
 		r.Y--
-	}
-	if r.Dir == West {
+	case East :
+		r.X++
+	case West :
 		r.X--
 	}
 }
