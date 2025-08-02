@@ -34,4 +34,7 @@ func (r *Rover) Move() {
 	if r.Dir == East {
 		r.X++
 	}
+	if r.Dir == South {
+		r.Y--
+	}
 }
