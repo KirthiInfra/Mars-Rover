@@ -212,3 +212,12 @@ func TestRoverTurnRightInAllDirections(t *testing.T) {
         }
     }
 }
+
+func TestExecuteWithARover(t *testing.T) {
+    p := NewPlateau(5,5)
+    r := NewRover(1,2,North,p)
+    r.Execute("LMLMLMLMM")
+    if r.X != 1 || r.Y != 3 || r.Dir != North {
+        t.Errorf("Expected 1 3 N, but  got %d %d %c", r.X, r.Y, r.Dir)
+    }
+}

@@ -65,3 +65,16 @@ func (r *Rover) TurnRight() {
 		r.Dir = North
 	}
 }
+
+func (r *Rover) Execute(commands string) {
+    for _, c := range commands {
+        switch c {
+        case 'L':
+            r.TurnLeft()
+        case 'R':
+            r.TurnRight()
+        case 'M':
+            r.Move()
+        }
+    }
+}
