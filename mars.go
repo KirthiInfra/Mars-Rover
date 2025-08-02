@@ -58,7 +58,9 @@ func (r *Rover) TurnRight() {
 		r.Dir = East
 	} else if r.Dir == East {
 		r.Dir = South
-	} else {
+	} else if r.Dir == South {
 		r.Dir = West
+	} else {
+		r.Dir = North
 	}
 }
