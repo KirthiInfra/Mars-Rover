@@ -11,15 +11,16 @@ func NewPlateau(maxX, maxY int) Plateau {
 type Direction rune
 
 const (
-    North Direction = 'N'
+	North Direction = 'N'
+	East  Direction = 'E'
 )
 
 type Rover struct {
-    X, Y  int
-    Dir   Direction
-    PlateauArea Plateau
+	X, Y        int
+	Dir         Direction
+	PlateauArea Plateau
 }
 
 func NewRover(x, y int, dir Direction, p Plateau) *Rover {
-    return &Rover{X: x, Y: y, Dir: dir, PlateauArea: p}
+	return &Rover{X: x, Y: y, Dir: dir, PlateauArea: p}
 }
