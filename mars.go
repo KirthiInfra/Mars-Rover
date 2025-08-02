@@ -43,7 +43,9 @@ func (r *Rover) Move() {
 func (r *Rover) TurnLeft() {
     if r.Dir == North {
 		r.Dir = West
-	} else {
+	} else if r.Dir == West{
 		r.Dir = South
+	} else {
+		r.Dir = East
 	}
 }
