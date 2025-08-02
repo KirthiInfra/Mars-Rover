@@ -54,13 +54,14 @@ func (r *Rover) TurnLeft() {
 }
 
 func (r *Rover) TurnRight() {
-	if r.Dir == North {
+	switch r.Dir {
+	case North:
 		r.Dir = East
-	} else if r.Dir == East {
+	case East:
 		r.Dir = South
-	} else if r.Dir == South {
+	case South:
 		r.Dir = West
-	} else {
+	case West:
 		r.Dir = North
 	}
 }

@@ -191,3 +191,24 @@ func TestRoverTurnRightFromWestDirection(t *testing.T) {
         t.Errorf("Expected North, got %c", r.Dir)
     }
 }
+
+func TestRoverTurnRightInAllDirections(t *testing.T) {
+    plateau := NewPlateau(5,5)
+    cases := []struct{
+        x, y int
+        d Direction
+        expectedDirection Direction
+    }{
+        {1, 2, North, East},
+        {1, 2, East, South},
+		{1, 2, South, West},
+		{1, 2, West, North},
+    }
+    for _, c := range cases {
+        r := NewRover(c.x, c.y, c.d, plateau)
+        r.TurnRight()
+        if r.Dir !=  c.expectedDirection{
+            t.Errorf("expected direction %q, but got %q", c.expectedDirection, c.d)
+        }
+    }
+}
