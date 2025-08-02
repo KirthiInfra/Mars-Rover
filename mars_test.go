@@ -221,3 +221,17 @@ func TestExecuteWithARover(t *testing.T) {
         t.Errorf("Expected 1 3 N, but  got %d %d %c", r.X, r.Y, r.Dir)
     }
 }
+
+func TestExecuteWithMultipleRovers(t *testing.T) {
+    p := NewPlateau(5,5)
+    r1 := NewRover(1,2,North,p)
+    r1.Execute("LMLMLMLMM")
+    if r1.X != 1 || r1.Y != 3 || r1.Dir != North {
+        t.Errorf("Expected 1 3 N, but  got %d %d %c", r1.X, r1.Y, r1.Dir)
+    }
+	r2 := NewRover(3,3,East,p)
+    r2.Execute("MMRMMRMRRM")
+    if r2.X != 5 || r2.Y != 1 || r2.Dir != East {
+        t.Errorf("Expected 1 3 N, but  got %d %d %c", r2.X, r2.Y, r2.Dir)
+    }
+}
