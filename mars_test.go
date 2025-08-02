@@ -125,3 +125,12 @@ func TestRoverTurnLeftFromSouthDirection(t *testing.T) {
         t.Errorf("Expected East, got %c", r.Dir)
     }
 }
+
+func TestRoverTurnLeftFromEastDirection(t *testing.T) {
+    plateau := NewPlateau(5,5)
+    r := NewRover(1,1,East,plateau)
+    r.TurnLeft()
+    if r.Dir != North {
+        t.Errorf("Expected North, got %c", r.Dir)
+    }
+}
