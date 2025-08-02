@@ -49,3 +49,12 @@ func TestRoverMoveForwardNorth(t *testing.T) {
         t.Errorf("Moving N: expected (1, 3) but got (%d,%d)", rover.X, rover.Y)
     }
 }
+
+func TestRoverMoveForwardEast(t *testing.T) {
+    plateau := NewPlateau(5, 5)
+    rover := NewRover(1, 2, East, plateau)
+    rover.Move()
+    if rover.X != 2 || rover.Y != 2 {
+        t.Errorf("Moving E: expected (2, 2) got (%d,%d)", rover.X, rover.Y)
+    }
+}
