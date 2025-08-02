@@ -33,3 +33,10 @@ func TestRoverInitializationWithDirectionSouth(t *testing.T) {
 	}
 }
 
+func TestRoverInitializationWithDirectionWest(t *testing.T) {
+	plateau := NewPlateau(5, 5)
+	rover := NewRover(1, 2, West, plateau)
+	if rover.X != 1 || rover.Y != 2 || rover.Dir != West {
+		t.Errorf("Expected 1,2,W; got %d,%d,%c", rover.X, rover.Y, rover.Dir)
+	}
+}

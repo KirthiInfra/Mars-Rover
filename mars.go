@@ -14,6 +14,7 @@ const (
 	North Direction = 'N'
 	East  Direction = 'E'
 	South Direction = 'S'
+	West  Direction = 'W'
 )
 
 type Rover struct {
